@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button Redirect with Hearts</title>
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .btn-link {
+      padding: 12px 24px;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: white;
+      background: crimson;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      z-index: 10;
+    }
+
+    .btn-link:hover {
+      background: hotpink;
+    }
+
+    .bestu {
+      position: absolute;
+      font-size: 4em;
+      font-weight: bold;
+      color: gold;
+      text-shadow: 2px 2px 8px red;
+      opacity: 0;
+      transform: scale(0.5);
+      animation: showBestu 5s forwards;
+      animation-delay: 2s;
+      z-index: 20;
+    }
+
+    @keyframes showBestu {
+      0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(50px);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.2) translateY(-20px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background-color: red;
+      transform: rotate(-45deg);
+      animation: fly 8s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background-color: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -15px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 15px;
+      top: 0;
+    }
+
+    @keyframes fly {
+      0% {
+        left: -50px;
+        top: calc(100% * var(--randY));
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        left: 100%;
+        top: calc(100% * var(--randY));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="btn-link" onclick="goToPage()">Click Me</button>
+
+  <script>
+    function goToPage() {
+      // Simulate redirect by dynamically creating hearts and showing Bestu
+      document.body.innerHTML = '<div class="bestu">BESTU</div>';
+      setInterval(createHeart, 500);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.setProperty("--randY", Math.random());
+      heart.style.top = Math.random() * window.innerHeight + "px";
+      heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }
+  </script>
+</body>
+</html>
